@@ -1,0 +1,69 @@
+﻿@model ReturnPaginatedData<CustomerViewModel>
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "إدارة العملاء";
+    int Mosalsal = 1;
+}
+
+
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div id="Alert" class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle-fill me-2"></i>
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+else if (TempData["ErrorMessage"] != null)
+{
+    <div id="Alert" class="alert alert-danger alert-dismissible fade show">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card shadow-sm p-4">
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="fw-bold text-primary">قائمة العملاء</h3>
+        <a asp-action="Create" class="btn btn-success">+ إضافة عميل</a>
+    </div>
+    <!-- Search Box -->
+    <div class="input-group mb-3 mx-auto" style="max-width:450px; gap:10px; display:flex; justify-content:center;">
+        <input id="searchBox" type="text" class="form-control" placeholder="ابحث بالاسم أو الهاتف..." style="height:45px; font-size:1rem;">
+        <button class="btn btn-primary px-4" style="height:45px; font-size:1rem;" onclick="searchClients()">بحث</button>
+    </div>
+    <div id="tableContainer">
+        @await Html.PartialAsync("_CustomersTable", Model)
+    </div>
+
+
+</div>
+
+<!-- Search Script -->
+<script>
+    let timer;
+
+    document.getElementById("searchBox").addEventListener("keyup", function () {
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+            let searchText = this.value;
+
+            $.ajax({
+                url: "@Url.Action("Index", "Customer")",
+                type: "GET",
+                data: { search: searchText },
+                success: function (result) {
+                    $("#tableContainer").html(result);
+                }
+            });
+        }, 300); // Delay 300ms لمنع الضغط الزائد
+    });
+</script>
+
+@section Scripts {
+    <partial name="_AlertBoxScript.cshtml" />
+}

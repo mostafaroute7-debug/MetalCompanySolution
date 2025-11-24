@@ -1,0 +1,54 @@
+﻿@model CustomerViewModel
+@{
+    ViewBag.Title = "تأكيد حذف العميل";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@functions {
+    public string ToArabic(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return "غير مسجل";
+
+        return value
+            .Replace('0', '٠')
+            .Replace('1', '١')
+            .Replace('2', '٢')
+            .Replace('3', '٣')
+            .Replace('4', '٤')
+            .Replace('5', '٥')
+            .Replace('6', '٦')
+            .Replace('7', '٧')
+            .Replace('8', '٨')
+            .Replace('9', '٩');
+    }
+}
+
+<div class="card shadow-sm p-4" style="max-width:600px; margin:auto;">
+    <h3 class="fw-bold text-danger mb-4">
+        <i class="bi bi-trash3-fill me-2"></i> تأكيد حذف العميل
+    </h3>
+
+    <div class="alert alert-warning">
+        <strong>تنبيه!</strong> سيتم حذف بيانات هذا العميل نهائياً. هل أنت متأكد؟
+    </div>
+
+    <div class="border rounded p-3 mb-3 bg-light">
+        <p><strong>رقم العميل:</strong> @ToArabic(Model.Id.ToString())</p>
+        <p><strong>اسم العميل:</strong> @Model.Name</p>
+        <p><strong>الهاتف:</strong> @ToArabic(Model.MainPhone)</p>
+        <p><strong>العنوان:</strong> @Model.Address</p>
+    </div>
+
+    <form method="post" asp-action="DeleteConfirmed" asp-route-id="@Model.Id">
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-action="Index" class="btn btn-secondary px-4">
+                إلغاء
+            </a>
+
+            <button type="submit" class="btn btn-danger px-4">
+                حذف نهائي
+            </button>
+        </div>
+    </form>
+</div>

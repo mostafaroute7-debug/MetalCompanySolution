@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+
+
+    <!-- Bootstrap CDN -->
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- ملف CSS الخاص -->
+    <link href="~/Content/site.css" rel="stylesheet" />
+</head>
+<body>
+
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Customer" asp-action="Index">
+                <img src="~/images/Logo/logo.png" alt="Logo" style="width:55px; height:55px; border-radius:10px;">
+                <span style="font-size:1.6rem; font-weight:bold;">مصنع الهندسية</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0" style="font-size:larger">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Customer" asp-action="Index">إدارة العملاء</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">إدارة الأصناف</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">الطلبات والمبيعات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">نظام التشغيل</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">فواتير وإيصالات</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">تقارير</a></li>
+                </ul>
+
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userMenu" role="button" data-bs-toggle="dropdown">
+                            أهلاً، المالك
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userMenu">
+                            <li><a class="dropdown-item" href="#">الملف الشخصي</a></li>
+                            <li>
+                                <form class="dropdown-item" asp-action="Logout" asp-controller="Account" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-link nav-link px-3 py-2 mx-2 fw-bolder fs-5 text-black-alternative">
+                                        تسجيل الخروج
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS Login -->
+    <script src="~/css/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

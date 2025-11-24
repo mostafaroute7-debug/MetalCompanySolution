@@ -1,0 +1,82 @@
+﻿@model CustomerViewModel
+@{
+    ViewBag.Title = "تفاصيل العميل";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow-sm p-4">
+    <h3 class="fw-bold text-primary mb-4">تفاصيل العميل</h3>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="fw-bold">نوع العميل:</label>
+            <div class="form-control bg-light">@Model.Type</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="fw-bold">اسم العميل:</label>
+            <div class="form-control bg-light">@Model.Name</div>
+        </div>
+    </div>
+
+    @if (Model.Type == "شركة")
+    {
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="fw-bold">الرقم الضريبي:</label>
+                <div class="form-control bg-light">@Model.TaxNumber</div>
+            </div>
+        </div>
+    }
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="fw-bold">العنوان:</label>
+            <div class="form-control bg-light">@Model.Address</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="fw-bold">رقم الهاتف الأول:</label>
+            <div class="form-control bg-light">@Model.MainPhone</div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="fw-bold">رقم الهاتف الثاني:</label>
+            <div class="form-control bg-light">@Model.BackupPhone</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="fw-bold">البريد الإلكتروني:</label>
+            <div class="form-control bg-light">@Model.Email</div>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="fw-bold">الملاحظات:</label>
+        <textarea class="form-control bg-light" rows="3" readonly>@Model.Notes</textarea>
+    </div>
+
+    <hr />
+
+    <!-- ACTION BUTTONS -->
+    <div class="d-flex justify-content-between mt-3">
+
+        <a asp-action="Index" class="btn btn-secondary px-4">
+            <i class="bi bi-arrow-right-square"></i> رجوع
+        </a>
+
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4 me-2">
+                <i class="bi bi-pencil-square"></i> تعديل
+            </a>
+
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger px-4">
+                <i class="bi bi-trash"></i> حذف
+            </a>
+        </div>
+
+    </div>
+
+</div>

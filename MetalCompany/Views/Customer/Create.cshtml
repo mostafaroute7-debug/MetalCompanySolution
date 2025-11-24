@@ -1,0 +1,88 @@
+﻿@model CreateOrUpdateCustomerViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "إضافة عميل";
+}
+
+<div class="card shadow-sm p-4" style="max-width:850px; margin:auto;">
+    <h3 class="fw-bold text-primary mb-4">إضافة عميل جديد</h3>
+    @Html.ValidationMessage("DataMissed", new { @class = "text-danger" })
+    <form method="post" asp-action="Create">
+
+        <!-- نوع العميل + الاسم -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="fw-bold mb-1">نوع العميل</label>
+                <select asp-for="Type" asp-items="Html.GetEnumSelectList<CustomerType>()" class="form-select form-select-lg" required>
+                    <option value="">--اختر--</option>
+                </select>
+                <span asp-validation-for="Type" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="fw-bold mb-1">اسم العميل</label>
+                <input asp-for="Name" class="form-control form-control-lg" required />
+            </div>
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <!-- الرقم الضريبي + العنوان -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="fw-bold mb-1">الرقم الضريبي</label>
+                <input asp-for="TaxNumber" class="form-control form-control-lg" placeholder="اختياري" />
+                <span asp-validation-for="TaxNumber" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label class="fw-bold mb-1">العنوان</label>
+                <input asp-for="Address" class="form-control form-control-lg" required />
+                <span asp-validation-for="Address" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- الهاتف الأول + الهاتف الثاني -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="fw-bold mb-1">الهاتف الأول</label>
+                <input asp-for="MainPhone" class="form-control form-control-lg" required />
+                <span asp-validation-for="MainPhone" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="fw-bold mb-1">الهاتف الثاني</label>
+                <input asp-for="BackupPhone" class="form-control form-control-lg" required />
+                <span asp-validation-for="BackupPhone" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- البريد الإلكتروني + فارغ (للتوازن) -->
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <label class="fw-bold mb-1">البريد الإلكتروني</label>
+                <input asp-for="Email" class="form-control form-control-lg" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6"> </div>
+        </div>
+
+        <!-- ملاحظات (صف واحد كامل) -->
+        <div class="row mb-3">
+            <div class="col-12">
+                <label class="fw-bold mb-1">ملاحظات</label>
+                <textarea asp-for="Notes" class="form-control form-control-lg" rows="3" placeholder="اختياري"></textarea>
+                <span asp-validation-for="Notes" class="text-danger"></span>
+            </div>
+        </div>
+
+        <!-- الأزرار -->
+        <div class="d-flex justify-content-between mt-4">
+            <a asp-action="Index" class="btn btn-secondary px-4 py-2">رجوع</a>
+            <button class="btn btn-success px-4 py-2" type="submit">حفظ العميل</button>
+        </div>
+
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

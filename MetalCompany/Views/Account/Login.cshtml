@@ -1,0 +1,67 @@
+﻿@using MetalCompanyBLL.ViewModels.AccountViewModels
+@model LoginViewModel
+@{
+    Layout = null; // صفحة تسجيل الدخول بدون Layout
+    ViewBag.Title = "تسجيل الدخول";
+}
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title</title>
+
+
+    <!-- ربط ملف CSS -->
+    <link href="~/css/site.css" rel="stylesheet" />
+
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+
+
+    <div class="container vh-100 d-flex justify-content-center align-items-center">
+        <div class="card shadow-sm p-4 login-card" style="max-width:420px; width:100%;">
+            <div class="text-center mb-3">
+                <img src="~/images/Logo/logo.png" alt="لوجو المصنع" style="width:90px;height:90px;object-fit:contain;margin-bottom:10px;">
+                <h3 class="mb-0">مصنع الهندسية لتشكيل وتشغيل المعادن</h3>
+                <small class="text-muted">للتواصل: 0123456789 — المالك: أحمد علي</small>
+            </div>
+
+
+            <form id="loginForm"  asp-action="Login" method="post">
+                <div class="mb-3">
+                    <label for="email" class="form-label">البريد الإلكتروني</label>
+                    <input asp-for="Email" class="form-control" id="email" placeholder="name@example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="password" class="form-label">كلمة المرور</label>
+                    <input asp-for="Password" class="form-control" id="password" placeholder="••••••••" required>
+                </div>
+
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary">دخول</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- Bootstrap JS -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS Login -->
+    <script src="~/css/site.js"></script>
+</body>
+</html>
+</div>
+
+
+<!-- ربط ملف الجافاسكربت -->
+<script src="~/css/site.js"></script>
