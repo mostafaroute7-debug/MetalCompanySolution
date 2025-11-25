@@ -1,0 +1,108 @@
+﻿@model ReturnPaginatedData<ProductViewModel>
+@functions {
+    public string ToArabicNumber(string number)
+    {
+        return number
+            .Replace('0', '٠')
+            .Replace('1', '١')
+            .Replace('2', '٢')
+            .Replace('3', '٣')
+            .Replace('4', '٤')
+            .Replace('5', '٥')
+            .Replace('6', '٦')
+            .Replace('7', '٧')
+            .Replace('8', '٨')
+            .Replace('9', '٩');
+    }
+}
+@if (Model.TotalCount > 0)
+{
+    <!-- Products Table -->
+    <table class="table table-bordered table-hover text-center align-middle">
+        <thead class="table-primary">
+            <tr>
+                <th>الرقم</th>
+                <th>اسم الصنف</th>
+                <th>الوحدة</th>
+                <th>سعر الوحدة</th>
+                <th>الكمية في المخزون</th>
+                <th style="width:220px;">إجراءات</th>
+            </tr>
+        </thead>
+        <tbody id="productsTable">
+            @foreach (var product in Model.Data)
+            {
+                <tr>
+                    <td>@ToArabicNumber(product.Id.ToString())</td>
+                    <td>@product.Name</td>
+                    <td>@product.Unit</td>
+                    <td>@ToArabicNumber(product.PricePerUnit.ToString("C"))</td>
+                    <td>@ToArabicNumber(product.StockQuantity.ToString())</td>
+                    <td>
+                        <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@product.Id">تفاصيل</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Pagination + Total Count -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <!-- إجمالي الأصناف -->
+        <div class="fw-bold text-secondary">
+            إجمالي الأصناف: @ToArabicNumber(Model.TotalCount.ToString())
+        </div>
+
+        <!-- Pagination -->
+        <nav>
+            <ul class="pagination mb-0">
+                @* Previous *@
+                @if (Model.PageIndex > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-PageIndex="@(Model.PageIndex - 1)"
+                           asp-route-search="@ViewBag.Search">
+                            السابق
+                        </a>
+                    </li>
+                }
+
+                @* Page Numbers *@
+                @for (int i = 1; i <= Model.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.PageIndex ? "active" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-PageIndex="@i"
+                           asp-route-search="@ViewBag.Search">
+                            @ToArabicNumber(i.ToString())
+                        </a>
+                    </li>
+                }
+
+                @* Next *@
+                @if (Model.PageIndex < Model.TotalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-PageIndex="@(Model.PageIndex + 1)"
+                           asp-route-search="@ViewBag.Search">
+                            التالي
+                        </a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    </div>
+}
+else
+{
+    <div class="text-center py-5">
+        <i class="bi bi-box-seam display-1 text-muted"></i>
+        <h4 class="mt-3 text-muted">لم يتم إضافة أصناف حتى الآن</h4>
+        <p class="text-muted">يرجى إضافة أصناف للبدء</p>
+    </div>
+}

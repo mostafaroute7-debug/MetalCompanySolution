@@ -8,8 +8,8 @@ namespace MetalCompanyDAL.Entities.Enums
 {
     public enum Unit
     {
-        kg=1,
-        m=2,
-        piece =3
+        كيلوجرام=1,
+        متر=2,
+        قطعه =3
     }
 }

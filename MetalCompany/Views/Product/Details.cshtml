@@ -1,0 +1,73 @@
+﻿@model ProductViewModel
+@{
+    ViewBag.Title = "تفاصيل الصنف";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card shadow-sm p-4">
+    <h3 class="fw-bold text-primary mb-4">تفاصيل الصنف</h3>
+
+    <div class="row mb-3">
+
+
+        <div class="col-md-6">
+            <label class="fw-bold">اسم الصنف:</label>
+            <div class="form-control bg-light">@Model.Name</div>
+        </div>
+        <div class="col-md-6">
+            <label class="fw-bold">الوحدة:</label>
+            <div class="form-control bg-light">@Model.Unit</div>
+        </div>
+    </div>
+
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="fw-bold">سعر الوحدة:</label>
+            <div class="form-control bg-light">@Model.PricePerUnit.ToString("C")</div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="fw-bold">تكلفة الوحدة:</label>
+            <div class="form-control bg-light">@(Model.CostPerUnit?.ToString("C") ?? "-")</div>
+        </div>
+    </div>
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <label class="fw-bold">الوصف:</label>
+            <div class="form-control bg-light" readonly>
+                @(string.IsNullOrEmpty(Model.Description) ? "لا يوجد وصف" : Model.Description)
+            </div>
+        </div> <!-- Added closing div for description column -->
+
+        <div class="col-md-6">
+            <label class="fw-bold">الكمية في المخزون:</label>
+            <div class="form-control bg-light @(Model.StockQuantity <= Model.ReorderLevel ? "text-danger fw-bold" : "")">
+                @Model.StockQuantity
+                @if (Model.StockQuantity <= Model.ReorderLevel)
+                {
+                    <span class="badge bg-danger ms-2">منخفض</span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <hr />
+
+    <!-- ACTION BUTTONS -->
+    <div class="d-flex justify-content-between mt-3">
+        <a asp-action="Index" class="btn btn-secondary px-4">
+            <i class="bi bi-arrow-right-square"></i> رجوع
+        </a>
+
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning px-4 me-2">
+                <i class="bi bi-pencil-square"></i> تعديل
+            </a>
+
+            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger px-4">
+                <i class="bi bi-trash"></i> حذف
+            </a>
+        </div>
+    </div>
+</div>

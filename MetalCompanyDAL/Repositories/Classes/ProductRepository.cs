@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Expressions;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -22,11 +23,24 @@ namespace MetalCompanyDAL.Repositories.Classes
 
         public void Delete(Product Product)=>dbContext.Remove(Product);
 
-        public IQueryable<Product> GetAll(int PageSize, int PageIndex)
+        public IQueryable<Product> GetAll(int? PageSize = 10, int? PageIndex = 1, Expression<Func<Product, bool>>? condition = default)
         {
-            int Skip = (PageIndex - 1) * 10;
-            return dbContext.Products.Skip(Skip).Take(PageSize);
+            if (condition is not null)
+            {
+                int Skip = (PageIndex.Value - 1) * 10;
+                return dbContext.Products.Where(condition).Skip(Skip).Take(PageSize.Value);
+            }
+            if (PageSize is not null && PageIndex is not null)
+            {
+                int Skip = (PageIndex.Value - 1) * 10;
+                return dbContext.Products.Skip(Skip).Take(PageSize.Value);
+            }
+            else
+            {
+                return dbContext.Products;
+            }
         }
+
 
         public async Task<Product?> GetByIdAsync(int Id)
         {

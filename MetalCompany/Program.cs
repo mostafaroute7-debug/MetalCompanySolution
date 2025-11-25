@@ -37,6 +37,8 @@ namespace MetalCompany
             builder.Services.AddAutoMapper(typeof(ProfileReferenceAssemply).Assembly);
             builder.Services.AddScoped<ICustomerService, CustomerService>();
             builder.Services.AddScoped<IAccountService, AccountService>();
+            builder.Services.AddScoped<IProductService, ProductService>();
+
             builder.Services.AddIdentity<ApplicationUser, IdentityRole>(Config =>
             {
                 Config.Password.RequiredLength = 6;
