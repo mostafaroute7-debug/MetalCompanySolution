@@ -8,7 +8,7 @@ namespace MetalCompanyDAL.Entities.Enums
 {
     public enum ProductType
     {
-        RawMaterial = 1,
-        FinishedProduct=2
+        مادةخام = 1,
+        منتج = 2
     }
 }
